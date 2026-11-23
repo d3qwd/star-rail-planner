@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+  <circle cx="216" cy="216" r="200" fill="white"/>
+  <circle cx="216" cy="216" r="180" fill="none" stroke="white" stroke-width="16"/>
+  <path d="M80 216 Q148 100 216 216 Q284 332 352 216" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="216" cy="216" r="56" fill="white"/>
+  <text x="216" y="228" font-family="system-ui, sans-serif" font-size="84" font-weight="bold" fill="black" text-anchor="middle">★</text>
+</svg>

@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Build outputs
+*.apk
+*.aab
+*.ipa
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# NativeWind
+.nativewind/
+
+# Patch files
+patches/
+
+# Assets (large files)
+assets/sounds/*
+assets/music/*
+assets/images/role/*
+assets/images/lightcone/*
+assets/images/relic/*
+!assets/images/role/.gitkeep
+!assets/images/lightcone/.gitkeep
+!assets/images/relic/.gitkeep
+
+# EAS
+.eas/
+credentials.json
+
+# SQLite
+*.db
+*.db-journal
+*.sqlite

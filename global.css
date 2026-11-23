@@ -1,0 +1,378 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Star Rail Theme CSS Variables */
+:root {
+  --color-destruction: #FF3366;
+  --color-preservation: #FFCC00;
+  --color-hunt: #00CC99;
+  --color-erudition: #9966FF;
+  --color-harmony: #FF9933;
+  --color-nihility: #CC33FF;
+  --color-abundance: #00FFCC;
+
+  --color-primary: #00D4FF;
+  --color-secondary: #9966FF;
+  --color-success: #00CC99;
+  --color-warning: #FFCC00;
+  --color-error: #FF3366;
+  --color-info: #00D4FF;
+
+  --color-background: #0A0E17;
+  --color-surface: #121826;
+  --color-surface-elevated: #1A2234;
+  --color-border: #2A3448;
+  --color-border-light: #3A4458;
+
+  --color-text-primary: #F0F4FA;
+  --color-text-secondary: #B0B8C8;
+  --color-text-muted: #707888;
+  --color-text-inverse: #0A0E17;
+
+  --font-title: 'HarmonyOS_Sans_SC_Bold', sans-serif;
+  --font-ui: 'HarmonyOS_Sans_SC_Medium', sans-serif;
+  --font-body: 'HarmonyOS_Sans_SC_Regular', sans-serif;
+  --font-mono: 'JetBrains_Mono', monospace;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  @apply bg-background text-text-primary font-body antialiased;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-light);
+}
+
+/* Selection styles */
+::selection {
+  background-color: rgba(0, 212, 255, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* NativeWind utility overrides for React Native */
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.bg-background {
+  background-color: var(--color-background);
+}
+
+.bg-surface {
+  background-color: var(--color-surface);
+}
+
+.bg-surface-elevated {
+  background-color: var(--color-surface-elevated);
+}
+
+.border-border {
+  border-color: var(--color-border);
+}
+
+.border-border-light {
+  border-color: var(--color-border-light);
+}
+
+/* Path color utilities */
+.text-destruction { color: var(--color-destruction); }
+.text-preservation { color: var(--color-preservation); }
+.text-hunt { color: var(--color-hunt); }
+.text-erudition { color: var(--color-erudition); }
+.text-harmony { color: var(--color-harmony); }
+.text-nihility { color: var(--color-nihility); }
+.text-abundance { color: var(--color-abundance); }
+
+.bg-destruction { background-color: var(--color-destruction); }
+.bg-preservation { background-color: var(--color-preservation); }
+.bg-hunt { background-color: var(--color-hunt); }
+.bg-erudition { background-color: var(--color-erudition); }
+.bg-harmony { background-color: var(--color-harmony); }
+.bg-nihility { background-color: var(--color-nihility); }
+.bg-abundance { background-color: var(--color-abundance); }
+
+.border-destruction { border-color: var(--color-destruction); }
+.border-preservation { border-color: var(--color-preservation); }
+.border-hunt { border-color: var(--color-hunt); }
+.border-erudition { border-color: var(--color-erudition); }
+.border-harmony { border-color: var(--color-harmony); }
+.border-nihility { border-color: var(--color-nihility); }
+.border-abundance { border-color: var(--color-abundance); }
+
+/* Glow utilities */
+.glow-destruction { box-shadow: 0 0 16px rgba(255, 51, 102, 0.5); }
+.glow-preservation { box-shadow: 0 0 16px rgba(255, 204, 0, 0.5); }
+.glow-hunt { box-shadow: 0 0 16px rgba(0, 204, 153, 0.5); }
+.glow-erudition { box-shadow: 0 0 16px rgba(153, 102, 255, 0.5); }
+.glow-harmony { box-shadow: 0 0 16px rgba(255, 153, 51, 0.5); }
+.glow-nihility { box-shadow: 0 0 16px rgba(204, 51, 255, 0.5); }
+.glow-abundance { box-shadow: 0 0 16px rgba(0, 255, 204, 0.5); }
+.glow-primary { box-shadow: 0 0 16px rgba(0, 212, 255, 0.5); }
+
+/* Animation utilities */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes warp {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.1); }
+  50% { transform: rotate(180deg) scale(1); }
+  75% { transform: rotate(270deg) scale(1.1); }
+}
+
+.animate-pulse-slow { animation: pulse 3s ease-in-out infinite; }
+.animate-pulse-fast { animation: pulse 1s ease-in-out infinite; }
+.animate-spin-slow { animation: spin 3s linear infinite; }
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+.animate-fade-out { animation: fadeOut 0.3s ease-in; }
+.animate-slide-up { animation: slideUp 0.4s ease-out; }
+.animate-slide-down { animation: slideDown 0.4s ease-out; }
+.animate-scale-in { animation: scaleIn 0.2s ease-out; }
+.animate-scale-out { animation: scaleOut 0.2s ease-in; }
+.animate-warp { animation: warp 2s ease-in-out infinite; }
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: #FFFFFF;
+    --color-text-muted: #CCCCCC;
+  }
+}
+
+/* Component base styles */
+.btn-base {
+  @apply px-4 py-2 rounded-lg font-ui font-semibold transition-all duration-fast;
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+}
+
+.btn-primary {
+  @apply btn-base bg-primary text-background;
+  @apply active:bg-primary/80 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-secondary {
+  @apply btn-base bg-surface-elevated text-text-primary border border-border;
+  @apply active:bg-surface disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-ghost {
+  @apply btn-base bg-transparent text-text-primary;
+  @apply active:bg-surface-elevated disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-destructive {
+  @apply btn-base bg-error text-background;
+  @apply active:bg-error/80 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-outline {
+  @apply btn-base bg-transparent text-primary border border-primary;
+  @apply active:bg-primary/10 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.card-base {
+  @apply bg-surface-elevated/80 border border-border rounded-xl backdrop-blur-sm;
+}
+
+.card-elevated {
+  @apply card-base shadow-elevation-2;
+}
+
+.input-base {
+  @apply w-full px-4 py-3 rounded-lg bg-input-bg border border-input-border text-text-primary font-body;
+  @apply placeholder-text-muted transition-all duration-fast;
+  @apply focus:border-input-focus focus:ring-2 focus:ring-primary/20 focus:outline-none;
+  @apply disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.badge-base {
+  @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold font-ui;
+}
+
+.link-base {
+  @apply text-primary font-medium underline-offset-2 hover:underline transition-colors duration-fast;
+}
+
+/* Typography */
+.font-title { font-family: var(--font-title); }
+.font-ui { font-family: var(--font-ui); }
+.font-body { font-family: var(--font-body); }
+.font-mono { font-family: var(--font-mono); }
+
+/* Safe area handling */
+.safe-area-top { padding-top: env(safe-area-inset-top); }
+.safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-area-left { padding-left: env(safe-area-inset-left); }
+.safe-area-right { padding-right: env(safe-area-inset-right); }
+
+/* Glassmorphism */
+.glass {
+  @apply bg-surface/60 backdrop-blur-lg border border-border/50;
+}
+
+.glass-strong {
+  @apply bg-surface/80 backdrop-blur-xl border border-border/30;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-erudition;
+}
+
+.gradient-path {
+  @apply bg-clip-text text-transparent;
+}
+
+/* Custom scrollbar for web */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+/* Touch target minimum size */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Star Rail specific utilities */
+.path-border {
+  @apply border-2;
+}
+
+.path-glow {
+  @apply relative;
+}
+
+.path-glow::before {
+  content: '';
+  @apply absolute inset-0 rounded-inherit opacity-30 blur-lg;
+  z-index: -1;
+}
+
+/* Focus ring for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin-slow;
+}
+
+/* Path color utilities for dynamic theming */
+[style*="--path-color"] {
+  --glow-color: var(--path-color);
+}
+
+/* Responsive breakpoints (using container queries approach) */
+@media (min-width: 768px) {
+  .tablet\:hidden { display: none; }
+  .tablet\:block { display: block; }
+  .tablet\:flex { display: flex; }
+  .tablet\:grid { display: grid; }
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+}
