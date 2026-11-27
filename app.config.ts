@@ -21,15 +21,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     supportsTablet: true,
     bundleIdentifier: 'com.starrail.planner',
     buildNumber: '1',
-    infoPlist: {
-      NSAppTransportSecurity: {
-        NSAllowsArbitraryLoads: true,
-      },
-      UIBackgroundModes: ['audio', 'remote-notification'],
-      NSCameraUsageDescription: '用於掃描 QR Code 匯入行程',
-      NSPhotoLibraryUsageDescription: '用於選擇圖片作為行程封面',
-      NSMicrophoneUsageDescription: '用於語音輸入行程內容',
-    },
   },
   android: {
     adaptiveIcon: {
@@ -44,10 +35,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'android.permission.VIBRATE',
       'android.permission.WAKE_LOCK',
       'android.permission.FOREGROUND_SERVICE',
-      'android.permission.FOREGROUND_SERVICE_DATA_SYNC',
       'android.permission.POST_NOTIFICATIONS',
-      'android.permission.SCHEDULE_EXACT_ALARM',
-      'android.permission.USE_EXACT_ALARM',
       'android.permission.READ_EXTERNAL_STORAGE',
       'android.permission.WRITE_EXTERNAL_STORAGE',
     ],
@@ -82,18 +70,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     [
-      'expo-sqlite',
-      {
-        enableFTS: true,
-        useSQLCipher: false,
-      },
-    ],
-    [
       'expo-build-properties',
       {
         android: {
-          enableProguardInReleaseBuilds: true,
-          minifyEnabled: true,
+          enableProguardInReleaseBuilds: false,
+          minifyEnabled: false,
         },
         ios: {
           useFrameworks: 'static',
@@ -107,8 +88,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     eas: {
-      projectId: 'your-project-id',
+      projectId: '5b2e3cc3-9f3f-43e2-8599-d06801f95f65',
     },
   },
-  owner: 'your-expo-username',
 });
